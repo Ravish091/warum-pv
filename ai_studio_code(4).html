@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ihr Weg zur PV-Anlage – in 4 professionellen Schritten</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root {
+    --primary-blue: #004A99; /* Ein satteres, vertrauensvolles Blau */
+    --accent-green: #38A169; /* Ein elegantes Grün */
+    --bg-light: #F8FAFC; /* Ein sehr heller, fast weißer Hintergrund */
+    --surface-white: #FFFFFF;
+    --text-dark: #1A202C; /* Fast schwarz für maximalen Kontrast */
+    --text-muted: #718096; /* Weicheres Grau für Nebentext */
+    --border-color: #E2E8F0;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  img { max-width: 100%; display: block; border-radius: var(--radius); }
+
+  /* Haupt-Layout-Container */
+  .process-wrapper {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* Linke, fixierte Navigationsspalte */
+  .process-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background-color: var(--surface-white);
+    border-right: 1px solid var(--border-color);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .process-nav-header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  
+  .process-nav-header p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .steps-navigation {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .step-button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .step-button:hover { background-color: var(--bg-light); }
+
+  .step-button.active {
+    background-color: var(--bg-light);
+    border-color: var(--primary-blue);
+  }
+  
+  .step-button.active .step-number {
+    background-color: var(--primary-blue);
+    color: var(--surface-white);
+  }
+  
+  .step-button.active .step-title-wrapper .step-title { color: var(--text-dark); }
+  .step-button.active .step-title-wrapper .step-subtitle { color: var(--text-muted); }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-weight: 700;
+    color: var(--primary-blue);
+    background-color: var(--bg-light);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .step-title-wrapper { text-align: left; }
+  .step-title { font-weight: 700; font-size: 1rem; color: var(--text-dark); }
+  .step-subtitle { font-size: 0.875rem; color: var(--text-muted); }
+
+  .process-nav-footer {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+  }
+  .process-nav-footer h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .process-nav-footer p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    border: none;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    background-color: var(--primary-blue);
+    color: var(--surface-white);
+  }
+  .btn:hover { background-color: #003366; transform: translateY(-2px); }
+
+  /* Rechte, scrollbare Inhaltsspalte */
+  .process-steps { padding: 3rem 4rem; }
+
+  .step-panel {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    min-height: 90vh; /* Sorgt für genug Platz zum Scrollen */
+    box-shadow: var(--shadow-md);
+  }
+
+  .step-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .step-panel-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--border-color);
+    line-height: 1;
+  }
+  
+  .step-panel-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  
+  .step-panel-image { margin-bottom: 2rem; }
+  
+  .step-panel-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .feature-item i {
+    color: var(--accent-green);
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+  }
+  
+  .feature-item h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Responsive Anpassungen */
+  @media (max-width: 1200px) {
+    .process-wrapper { grid-template-columns: 350px 1fr; }
+    .process-steps { padding: 2rem; }
+  }
+
+  @media (max-width: 1024px) {
+    .process-wrapper {
+      grid-template-columns: 1fr; /* Spalten aufheben, alles untereinander */
+    }
+    .process-nav {
+      position: static; /* Sticky-Verhalten aufheben */
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+      padding: 2rem;
+    }
+    .process-steps {
+        padding: 2rem 1rem;
+    }
+    .step-panel {
+        min-height: auto;
+        margin-bottom: 1.5rem;
+        padding: 2rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 15px; }
+    .process-nav { padding: 1.5rem; }
+    .process-nav-header h1 { font-size: 1.75rem; }
+    .process-steps { padding: 1.5rem 1rem; }
+    .step-panel { padding: 1.5rem; }
+    .step-panel-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<main class="process-wrapper">
+
+  <!-- Linke Navigationsspalte (Sticky) -->
+  <aside class="process-nav">
+    <div class="process-nav-header">
+      <h1>Ihr Weg zur eigenen PV-Anlage</h1>
+      <p>Mit unserem bewährten 4-Schritte-Prozess gelangen Sie einfach und sicher zu Ihrer maßgeschneiderten Energielösung.</p>
+    </div>
+
+    <nav>
+      <ul class="steps-navigation" id="stepsNav">
+        <li>
+          <a href="#step1" class="step-button active">
+            <div class="step-number">1</div>
+            <div class="step-title-wrapper">
+              <div class="step-title">BERATUNG & PLANUNG</div>
+              <div class="step-subtitle">Die Basis für Ihren Erfolg</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#step2" class="step-button">
+            <div class="step-number">2</div>
+            <div class="step-title-wrapper">
+              <div class="step-title">AUFTRAG & ABWICKLUNG</div>
+              <div class="step-subtitle">Wir kümmern uns um alles</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#step3" class="step-button">
+            <div class="step-number">3</div>
+            <div class="step-title-wrapper">
+              <div class="step-title">INSTALLATION</div>
+              <div class="step-subtitle">Fachgerecht und sicher</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#step4" class="step-button">
+            <div class="step-number">4</div>
+            <div class="step-title-wrapper">
+              <div class="step-title">SERVICE & BETRIEB</div>
+              <div class="step-subtitle">Langfristige Partnerschaft</div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class="process-nav-footer">
+      <h3>Bereit für Ihre Energiewende?</h3>
+      <p>Starten Sie jetzt in eine nachhaltige Zukunft.</p>
+      <a href="https://www.alabenergiesysteme.de/kontakt" target="_blank" rel="noopener" class="btn">
+        <i class="fas fa-calendar-alt"></i> Kostenlose Beratung anfordern
+      </a>
+    </div>
+  </aside>
+
+  <!-- Rechte Inhaltsspalte (Scrollbar) -->
+  <section class="process-steps">
+
+    <!-- Step 1: Beratung & Planung -->
+    <article id="step1" class="step-panel">
+      <div class="step-panel-header">
+        <div class="step-panel-number">01</div>
+        <h2>Beratung & Planung</h2>
+      </div>
+      <div class="step-panel-image">
+        <img alt="Professionelle Beratung zur Solaranlage am Schreibtisch mit Plänen" src="https://images.unsplash.com/photo-1574950428920-a9f364e71994?auto=format&fit=crop&w=1200&q=80">
+      </div>
+      <div class="step-panel-content">
+        <p>Alles beginnt mit einer Idee. Wir analysieren Ihren Energiebedarf, prüfen die Gegebenheiten vor Ort – oft unterstützt durch Drohnenaufnahmen – und entwickeln auf dieser Basis ein maßgeschneidertes, wirtschaftliches Konzept für Sie.</p>
+        <ul class="features-list">
+          <li>
+            <i class="fas fa-chart-pie"></i>
+            <div>
+              <h4>Individuelle Bedarfsanalyse</h4>
+              <p class="text-muted">Wir ermitteln präzise, welche Anlagengröße für Sie optimal ist.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-map-marked-alt"></i>
+            <div>
+              <h4>Vor-Ort-Potenzial-Check</h4>
+              <p class="text-muted">Prüfung von Dachausrichtung, Statik und Verschattung für maximale Erträge.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-file-invoice-dollar"></i>
+            <div>
+              <h4>Detailliertes Angebot</h4>
+              <p class="text-muted">Sie erhalten ein transparentes Angebot ohne versteckte Kosten.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Step 2: Auftragsabwicklung -->
+    <article id="step2" class="step-panel">
+      <div class="step-panel-header">
+        <div class="step-panel-number">02</div>
+        <h2>Auftrag & Abwicklung</h2>
+      </div>
+      <div class="step-panel-image">
+        <img alt="Projektmanagement und Planung einer PV-Anlage auf einem Tablet" src="https://images.unsplash.com/photo-1556761175-b413da4b248a?auto=format&fit=crop&w=1200&q=80">
+      </div>
+      <div class="step-panel-content">
+        <p>Nach Ihrer Auftragserteilung kümmern wir uns um alles Weitere. Ein fester Projektleiter wird Ihr persönlicher Ansprechpartner, koordiniert alle Termine und erledigt sämtliche Formalitäten mit Netzbetreibern und Behörden.</p>
+        <ul class="features-list">
+          <li>
+            <i class="fas fa-user-tie"></i>
+            <div>
+              <h4>Persönlicher Projektleiter</h4>
+              <p class="text-muted">Ein fester Ansprechpartner, der Ihr Projekt von Anfang bis Ende betreut.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-gavel"></i>
+            <div>
+              <h4>Erledigung der Bürokratie</h4>
+              <p class="text-muted">Wir übernehmen die Anmeldung beim Netzbetreiber und alle nötigen Genehmigungen.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-truck"></i>
+            <div>
+              <h4>Termin- & Materialkoordination</h4>
+              <p class="text-muted">Pünktliche Lieferung und reibungslose Koordination aller Gewerke.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Step 3: Installation -->
+    <article id="step3" class="step-panel">
+      <div class="step-panel-header">
+        <div class="step-panel-number">03</div>
+        <h2>Installation</h2>
+      </div>
+      <div class="step-panel-image">
+        <img alt="Professionelle Installation von Solarmodulen auf einem modernen Hausdach" src="https://images.unsplash.com/photo-1620353128919-c1143c3f2b6e?auto=format&fit=crop&w=1200&q=80">
+      </div>
+      <div class="step-panel-content">
+        <p>Unsere zertifizierten Montageteams installieren Ihre Photovoltaikanlage fachgerecht, sicher und sauber. Nach der Montage nehmen wir die Anlage in Betrieb und geben Ihnen eine verständliche Einweisung in alle Funktionen und die Monitoring-App.</p>
+        <ul class="features-list">
+          <li>
+            <i class="fas fa-hard-hat"></i>
+            <div>
+              <h4>Zertifizierte Fachkräfte</h4>
+              <p class="text-muted">Unsere Montageteams sind bestens geschult und arbeiten nach höchsten Standards.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-bolt"></i>
+            <div>
+              <h4>Sichere Elektroinstallation</h4>
+              <p class="text-muted">Die gesamte DC- und AC-Installation wird von erfahrenen Elektrikern durchgeführt.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-mobile-alt"></i>
+            <div>
+              <h4>Persönliche Einweisung</h4>
+              <p class="text-muted">Wir erklären Ihnen verständlich die Funktion Ihrer neuen Anlage und der Monitoring-App.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Step 4: Service & Betrieb -->
+    <article id="step4" class="step-panel">
+      <div class="step-panel-header">
+        <div class="step-panel-number">04</div>
+        <h2>Service & Betrieb</h2>
+      </div>
+      <div class="step-panel-image">
+        <img alt="Modernes Haus mit fertiger Solaranlage, das saubere Energie produziert" src="https://images.unsplash.com/photo-1621358352512-386d60898514?auto=format&fit=crop&w=1200&q=80">
+      </div>
+      <div class="step-panel-content">
+        <p>Ihre Anlage ist nun am Netz und produziert sauberen Strom. Wir übergeben Ihnen die vollständige Dokumentation und bleiben auch nach der Inbetriebnahme Ihr Partner. Bei Fragen oder für zukünftige Wartungen sind wir jederzeit für Sie da.</p>
+        <ul class="features-list">
+          <li>
+            <i class="fas fa-award"></i>
+            <div>
+              <h4>Anlagendokumentation</h4>
+              <p class="text-muted">Sie erhalten alle wichtigen Unterlagen und Garantiezertifikate ordentlich aufbereitet.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-life-ring"></i>
+            <div>
+              <h4>Langfristiger Support</h4>
+              <p class="text-muted">Auch nach der Installation sind wir bei allen Fragen Ihr zuverlässiger Ansprechpartner.</p>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-chart-line"></i>
+            <div>
+              <h4>Wartung & Monitoring</h4>
+              <p class="text-muted">Wir überwachen auf Wunsch Ihre Anlage und bieten professionelle Wartungspakete an.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const stepPanels = document.querySelectorAll('.step-panel');
+    const navButtons = document.querySelectorAll('.step-button');
+
+    // Funktion zum Aktualisieren des aktiven Navigationspunktes
+    const setActiveNav = (id) => {
+      navButtons.forEach(button => {
+        // Vergleicht den href-Anteil (#stepX) mit der übergebenen ID
+        if (button.getAttribute('href') === `#${id}`) {
+          button.classList.add('active');
+        } else {
+          button.classList.remove('active');
+        }
+      });
+    };
+
+    // Erstellt einen Intersection Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          // Wenn ein Panel zu mehr als 30% im sichtbaren Bereich ist
+          if (entry.isIntersecting) {
+            // Aktualisiert die Navigation basierend auf der ID des sichtbaren Panels
+            setActiveNav(entry.target.id);
+          }
+        });
+      },
+      // Optionen für den Observer
+      {
+        root: null, // Beobachtet den Viewport
+        threshold: 0.3, // Auslösen bei 30% Sichtbarkeit
+        rootMargin: '-50% 0px -50% 0px' // Löst nur aus, wenn das Element in der Mitte des Bildschirms ist
+      }
+    );
+
+    // Weist den Observer an, jedes .step-panel zu beobachten
+    stepPanels.forEach(panel => {
+      observer.observe(panel);
+    });
+  });
+</script>
+
+</body>
+</html>
